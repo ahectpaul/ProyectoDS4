@@ -1,0 +1,112 @@
+:root {
+    color-scheme: dark;
+    --ink: #11100d;
+    --panel: #1b1915;
+    --line: #453b27;
+    --gold: #d7b45b;
+    --cream: #f3ead4;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -20%, #342b19 0, var(--ink) 55%);
+    color: var(--cream);
+}
+
+.navbar {
+    background: rgba(15, 14, 12, 0.88);
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.brand-mark,
+.stat {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.hero,
+.panel,
+.result-card,
+.empty-state {
+    background: linear-gradient(145deg, rgba(35, 31, 23, 0.97), rgba(24, 22, 18, 0.97));
+    border: 1px solid var(--line);
+}
+
+.hero {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.form-control {
+    border-color: #514832;
+    background-color: #11100d;
+    color: var(--cream);
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+    background-color: #11100d;
+    color: var(--cream);
+    box-shadow: 0 0 0 0.2rem rgba(215, 180, 91, 0.2);
+}
+
+.btn-gold {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #17140d;
+    font-weight: 700;
+}
+
+.btn-gold:hover {
+    border-color: #eed58f;
+    background: #eed58f;
+    color: #17140d;
+}
+
+.excerpt {
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+    color: #e3dcc9;
+    line-height: 1.7;
+}
+
+.result-link,
+.source-list a {
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
+
+.source-list {
+    max-height: 10rem;
+    overflow-y: auto;
+}
+
+.source-list li + li {
+    margin-top: 0.5rem;
+}
+
+.stat {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.alert {
+    overflow-wrap: anywhere;
+}

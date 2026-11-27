@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Buscar acuerdos y actas{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-lg-5 mb-4">
+    <p class="eyebrow mb-2">ARCHIVO DE ACUERDOS</p>
+    <h1 class="display-6 fw-bold mb-3">Encuentra información dentro de las actas</h1>
+    <p class="lead text-secondary mb-4">Busca frases o conceptos. El sistema también tolera pequeñas diferencias de escritura.</p>
+    <form action="{{ url_for('home') }}" method="get" class="row g-2">
+        <div class="col-12 col-md">
+            <label class="visually-hidden" for="query">Texto a buscar</label>
+            <input id="query" name="q" value="{{ query }}" class="form-control form-control-lg" placeholder="Ej. aprobación de presupuesto" autocomplete="off">
+        </div>
+        <div class="col-12 col-md-auto">
+            <button class="btn btn-gold btn-lg w-100" type="submit">Buscar</button>
+        </div>
+    </form>
+</section>
+
+{% if query_submitted %}
+    <section class="mb-5" aria-live="polite">
+        {% if results %}
+            <div class="d-flex align-items-baseline justify-content-between mb-3">
+                <h2 class="h4 mb-0">Coincidencias</h2>
+                <span class="small text-secondary">{{ results|length }} documento(s), mejor similitud primero</span>
+            </div>
+            <div class="vstack gap-3">
+                {% for result in results %}
+                    <article class="result-card rounded-3 p-3 p-md-4">
+                        <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                            <h3 class="h5 mb-0">{{ result.title }}</h3>
+                            <span class="badge text-bg-dark border border-warning-subtle">{{ result.score_percent }}% · pág. {{ result.page_number }}</span>
+                        </div>
+                        <p class="excerpt mb-3">{{ result.excerpt }}</p>
+                        <a href="{{ result.url }}" target="_blank" rel="noopener noreferrer" class="result-link">
+                            Abrir PDF original <span aria-hidden="true">↗</span>
+                        </a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state rounded-3 p-4">
+                {% if query|trim %}
+                    <h2 class="h5">No se encontraron coincidencias</h2>
+                    <p class="mb-0 text-secondary">Prueba con otros términos o una frase más corta.</p>
+                {% else %}
+                    <h2 class="h5">Escribe una consulta para comenzar</h2>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+{% endif %}
+
+<section class="row g-4">
+    <div class="col-12 col-lg-7">
+        <div class="panel rounded-3 p-3 p-md-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="h5 mb-1">Fuentes registradas</h2>
+                    <p class="small text-secondary mb-0">Las direcciones se conservan en SQLite.</p>
+                </div>
+                <span class="stat">{{ sources|length }}</span>
+            </div>
+            <form action="{{ url_for('add_source') }}" method="post" class="input-group mb-3">
+                <label class="visually-hidden" for="source-url">Nueva URL</label>
+                <input id="source-url" name="url" type="url" class="form-control" placeholder="https://sitio.edu/actas/" required>
+                <button class="btn btn-outline-warning" type="submit">Agregar URL</button>
+            </form>
+            <ul class="source-list list-unstyled mb-0">
+                {% for source in sources %}
+                    <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-12 col-lg-5">
+        <div class="panel rounded-3 p-3 p-md-4 h-100">
+            <h2 class="h5 mb-1">Biblioteca local</h2>
+            <p class="small text-secondary mb-3">{{ indexed_count }} de {{ document_count }} PDF(s) indexados</p>
+            <div class="d-grid gap-2">
+                <form action="{{ url_for('scan') }}" method="post">
+                    <button class="btn btn-gold w-100" type="submit">Recopilar PDFs</button>
+                </form>
+                <form action="{{ url_for('index') }}" method="post">
+                    <button class="btn btn-outline-light w-100" type="submit">Indexar PDFs pendientes</button>
+                </form>
+            </div>
+            {% if extraction_errors %}
+                <details class="mt-3">
+                    <summary class="text-warning small">PDFs con texto no extraíble ({{ extraction_errors|length }})</summary>
+                    <ul class="small mt-2 mb-0">
+                        {% for document in extraction_errors %}
+                            <li>{{ document.original_filename }}: {{ document.extraction_error }}</li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
