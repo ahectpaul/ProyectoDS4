@@ -62,6 +62,15 @@ def add_source():
     return redirect(url_for("home"))
 
 
+@app.post("/sources/<int:source_id>/delete")
+def delete_source(source_id: int):
+    if database.delete_source(source_id):
+        flash("La fuente fue eliminada.", "success")
+    else:
+        flash("La fuente ya no estaba registrada.", "info")
+    return redirect(url_for("home"))
+
+
 @app.post("/scan")
 def scan():
     report = scan_sources()

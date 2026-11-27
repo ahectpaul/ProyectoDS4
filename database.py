@@ -80,6 +80,15 @@ def add_source(url: str, database_path: str | Path = DATABASE_PATH) -> bool:
         return cursor.rowcount == 1
 
 
+def delete_source(source_id: int, database_path: str | Path = DATABASE_PATH) -> bool:
+    """Delete a registered source and report whether it existed."""
+    with database_session(database_path) as connection:
+        cursor = connection.execute(
+            "DELETE FROM sources WHERE id = ?", (source_id,)
+        )
+        return cursor.rowcount == 1
+
+
 def list_sources(database_path: str | Path = DATABASE_PATH) -> list[sqlite3.Row]:
     with database_session(database_path) as connection:
         return connection.execute(

@@ -67,7 +67,12 @@
             </form>
             <ul class="source-list list-unstyled mb-0">
                 {% for source in sources %}
-                    <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url }}</a></li>
+                    <li class="d-flex align-items-center gap-2">
+                        <a class="flex-grow-1" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url }}</a>
+                        <form action="{{ url_for('delete_source', source_id=source.id) }}" method="post" onsubmit="return confirm('¿Eliminar esta fuente registrada?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Eliminar fuente">Eliminar</button>
+                        </form>
+                    </li>
                 {% endfor %}
             </ul>
         </div>

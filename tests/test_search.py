@@ -8,6 +8,17 @@ from search import _best_page_match, search_documents
 
 
 class SearchMatchingTests(unittest.TestCase):
+    def test_delete_source_removes_only_the_registered_source(self):
+        with TemporaryDirectory() as temporary_directory:
+            database_path = Path(temporary_directory) / "test.db"
+            database.init_db(database_path)
+            self.assertTrue(database.add_source("https://example.edu/actas", database_path))
+            source = database.list_sources(database_path)[0]
+
+            self.assertTrue(database.delete_source(source["id"], database_path))
+            self.assertFalse(database.delete_source(source["id"], database_path))
+            self.assertEqual(database.list_sources(database_path), [])
+
     def test_exact_phrase_scores_above_typo(self):
         exact_score, exact_excerpt = _best_page_match(
             "El consejo aprobó el presupuesto anual para la facultad.",

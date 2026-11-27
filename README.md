@@ -26,7 +26,7 @@ Abre <http://127.0.0.1:5000>. La aplicación crea `data/actas.db` y `storage/pdf
 
 ## Uso
 
-1. En **Fuentes registradas**, agrega la URL de una página pública que enlace a actas en PDF. Se guarda en SQLite para siguientes ejecuciones.
+1. En **Fuentes registradas**, agrega la URL de una página pública que enlace a actas en PDF. Se guarda en SQLite para siguientes ejecuciones. Puedes eliminar una fuente con el botón **Eliminar**.
 2. Presiona **Recopilar PDFs**. El rastreador sigue páginas del mismo dominio que parezcan relacionadas con actas, acuerdos, sesiones, consejo/colegio o años, hasta 60 páginas y 4 niveles por fuente. Espera 0.8 segundos entre solicitudes.
 3. Presiona **Indexar PDFs pendientes** para extraer y guardar el texto página por página.
 4. Busca una frase en el cuadro superior. Los resultados incluyen el título del enlace, fragmento contextual, página, similitud y URL original del PDF.
